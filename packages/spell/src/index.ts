@@ -205,35 +205,50 @@ const ARCANE_SPELL_BEAT_GRID = z.object({
  */
 export type ArcaneSpellBeatGrid = z.infer<typeof ARCANE_SPELL_BEAT_GRID>;
 
+/**
+ * Matchers are a set of rules that can be used to determine if a spell
+ * matches a given song.
+ *
+ * In an ideal scenario,
+ * applications are provided exact title, artist and album metadata,
+ * and a precise track length,
+ * however this is not always possible,
+ * and applications should implement some form of heuristic / fuzzy matching,
+ * to determine if a particular spell matches a given track.
+ */
+const ARCANE_SPELL_MATCHER = z.object({
+  title: z.array(z.string()).optional(),
+  artist: z.array(z.string()).optional(),
+  album: z.array(z.string()).optional(),
+  /**
+   * The length of the song in milliseconds.
+   *
+   * TODO: add precision parameter to this too.
+   */
+  lengthMillis: z.number(),
+  /**
+   * How far should this spell be offset from the start of the track actually
+   * playing.
+   *
+   * This is useful for songs that may be included in multiple releases or
+   * albums, where the padding at the start of the track may be different,
+   * or for when there is just a clip of the full track you want to sync with.
+   *
+   * This is used for example in some of the demo tracks that come built-in
+   * with Arcane Desktop.
+   */
+  offsetMillis: z.number(),
+});
+
+export type ArcaneSpellMatcher = z.infer<typeof ARCANE_SPELL_MATCHER>;
+
 const ARCANE_SPELL_V1_SCHEMA = ARCANE_SPELL_BASE_SCHEMA.extend({
   version: z.literal(1),
   /**
    * Matchers are a set of rules that can be used to determine if a spell
    * matches a given song.
    */
-  matchers: z.array(
-    z.object({
-      title: z.array(z.string()).optional(),
-      artist: z.array(z.string()).optional(),
-      album: z.array(z.string()).optional(),
-      /**
-       * The length of the song in milliseconds.
-       */
-      lengthMillis: z.number(),
-      /**
-       * How far should this spell be offset from the start of the track actually
-       * playing.
-       *
-       * This is useful for songs that may be included in multiple releases or
-       * albums, where the padding at the start of the track may be different,
-       * or for when there is just a clip of the full track you want to sync with.
-       *
-       * This is used for example in some of the demo tracks that come built-in
-       * with Arcane Desktop.
-       */
-      offsetMillis: z.number(),
-    }),
-  ),
+  matchers: z.array(ARCANE_SPELL_MATCHER),
   /**
    * The actual spell data
    */
@@ -258,25 +273,7 @@ const ARCANE_SPELL_V2_SCHEMA = ARCANE_SPELL_BASE_SCHEMA.extend({
    * and applications should implement some form of heuristic / fuzzy matching,
    * to determine if a particular spell matches a given track.
    */
-  matchers: z.array(
-    z.object({
-      title: z.array(z.string()).optional(),
-      artist: z.array(z.string()).optional(),
-      album: z.array(z.string()).optional(),
-      /**
-       * The length of the track in milliseconds.
-       */
-      lengthMillis: z.number(),
-      /**
-       * How far should this spell be offset from the start of the track actually
-       * playing.
-       *
-       * This is useful for songs that may be included in multiple releases or
-       * albums, where the padding at the start of the track may be different.
-       */
-      offsetMillis: z.number(),
-    }),
-  ),
+  matchers: z.array(ARCANE_SPELL_MATCHER),
   /**
    * The actual spell data
    */
