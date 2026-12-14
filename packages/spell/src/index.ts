@@ -216,7 +216,7 @@ export type ArcaneSpellBeatGrid = z.infer<typeof ARCANE_SPELL_BEAT_GRID>;
  * and applications should implement some form of heuristic / fuzzy matching,
  * to determine if a particular spell matches a given track.
  */
-const ARCANE_SPELL_MATCHER = z.object({
+export const ARCANE_SPELL_MATCHER = z.object({
   title: z.array(z.string()).optional(),
   artist: z.array(z.string()).optional(),
   album: z.array(z.string()).optional(),
