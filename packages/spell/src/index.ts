@@ -242,6 +242,30 @@ export const ARCANE_SPELL_MATCHER = z.object({
 
 export type ArcaneSpellMatcher = z.infer<typeof ARCANE_SPELL_MATCHER>;
 
+export const ARCANE_SPELL_REVISION_METADATA = z.object({
+  /**
+   * The UNIX millisecond timestamp representing when this revision of the spell
+   * was created or saved.
+   */
+  createdAt: z.number(),
+  /**
+   * The UUID of the revision that was stored before this version was created.
+   *
+   * This is completely optional and mostly ignored,
+   * but stored here to help with debugging issues.
+   */
+  previousRevisionUuid: z.string().optional(),
+  /**
+   * An optional user-provided label for this revision,
+   * in case specific versions need to be labelled.
+   */
+  label: z.string().optional(),
+});
+
+export type ArcaneSpellRevisionMetadata = z.infer<
+  typeof ARCANE_SPELL_REVISION_METADATA
+>;
+
 const ARCANE_SPELL_V1_SCHEMA = ARCANE_SPELL_BASE_SCHEMA.extend({
   version: z.literal(1),
   /**
@@ -262,6 +286,11 @@ type ArcaneSpellV1 = z.infer<typeof ARCANE_SPELL_V1_SCHEMA>;
 
 const ARCANE_SPELL_V2_SCHEMA = ARCANE_SPELL_BASE_SCHEMA.extend({
   version: z.literal(2),
+  /**
+   * Optional metadata about the current revision of this spell,
+   * used for better spell management.
+   */
+  revisionMetadata: ARCANE_SPELL_REVISION_METADATA.optional(),
   /**
    * Matchers are a set of rules that can be used to determine if a spell
    * matches a given song.
