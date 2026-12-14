@@ -1,5 +1,15 @@
 # @arcanewizards/spell
 
+## 2.0.3
+
+### Patch Changes
+
+- 095b184: Export ARCANE_SPELL_MATCHER and ArcaneSpellMatcher
+- dc55313: Introduce `revisionMetadata`
+
+  Introduce an optional field that can be used to label a particular spell with
+  additional data about the specific revision.
+
 ## 2.0.2
 
 ### Patch Changes
